@@ -2,10 +2,6 @@
 
 ### AI-Powered Geospatial Intelligence and Natural Disaster Management System
 
-\<p align="center">
-&#x20; \<b>Harnessing Artificial Intelligence, Machine Learning and Geospatial Technology for Disaster Risk Assessment and Environmental Monitoring.\</b>
-\</p>
-
 ---
 
 ## 📌 About the Project
