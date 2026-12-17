@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import pandas as pd
 import plotly.express as px
@@ -51,7 +51,7 @@ col_table, col_cm = st.columns([1.25, 0.9])
 with col_table:
     st.subheader("Candidate Model Comparison (2024 Test Split)")
     show_cols = ["model", "threshold", "precision", "recall", "f1_default_05", "f1", "pr_auc", "roc_auc"]
-    st.dataframe(cand_df[show_cols], use_container_width=True, hide_index=True)
+    st.dataframe(cand_df[show_cols], width="stretch", hide_index=True)
 
     fig_cmp = px.bar(
         cand_df,
@@ -62,7 +62,7 @@ with col_table:
         title="Default 0.50 F1 vs. OOF-Tuned F1, PR-AUC & ROC-AUC",
     )
     fig_cmp.update_layout(yaxis_range=[0, 1.05], height=330)
-    st.plotly_chart(fig_cmp, use_container_width=True)
+    st.plotly_chart(fig_cmp, width="stretch")
 
 with col_cm:
     st.subheader(f"Confusion Matrix: {target_data['best_model']}")
@@ -77,7 +77,7 @@ with col_cm:
         labels={"color": "Count"},
     )
     cm_fig.update_layout(height=360, margin=dict(l=10, r=10, t=30, b=10))
-    st.plotly_chart(cm_fig, use_container_width=True)
+    st.plotly_chart(cm_fig, width="stretch")
 
 st.divider()
 st.subheader("Scientific Audit: Same-Day Classification vs. Next-Day (t+1) Forecasting")
@@ -98,4 +98,4 @@ for key, vals in report["next_day_audit"].items():
         "Next-Day (t+1) ROC-AUC": vals["roc_auc"],
         "Test Positives (t+1)": vals["test_positives"],
     })
-st.dataframe(pd.DataFrame(audit_rows), use_container_width=True, hide_index=True)
+st.dataframe(pd.DataFrame(audit_rows), width="stretch", hide_index=True)
