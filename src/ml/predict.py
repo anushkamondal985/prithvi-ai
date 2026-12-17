@@ -1,3 +1,4 @@
+import json
 import os
 import joblib
 import numpy as np
@@ -42,6 +43,35 @@ EXPECTED_36_COLS = [
     "wind_speed_10m_max_diff1",
 ]
 
+MODEL_PATHS = {
+    "heavy_precip": ("heavy_precip_alert", "models/precip_pipeline.joblib"),
+    "subzero_frost": ("subzero_frost_alert", "models/frost_pipeline.joblib"),
+    "high_wind": ("high_wind_alert", "models/wind_pipeline.joblib"),
+}
+REPORT_PATH = "models/metrics_report.json"
+
+_CACHE = {}
+
+
+def _load_artifacts():
+    if "loaded" in _CACHE:
+        return _CACHE["models"], _CACHE["report"]
+
+    all_present = all(os.path.exists(path) for _, path in MODEL_PATHS.values())
+    if not all_present:
+        return None, None
+
+    models = {key: joblib.load(path) for key, (_, path) in MODEL_PATHS.items()}
+    report = None
+    if os.path.exists(REPORT_PATH):
+        with open(REPORT_PATH, "r", encoding="utf-8") as f:
+            report = json.load(f)
+
+    _CACHE["models"] = models
+    _CACHE["report"] = report
+    _CACHE["loaded"] = True
+    return models, report
+
 
 def build_model_input(
     sector_meta: dict,
@@ -49,7 +79,7 @@ def build_model_input(
     current_weather: dict,
     prev_weather: dict,
 ) -> pd.DataFrame:
-    """Reconstructs the exact 36-column feature schema engineered in Soumya's notebook."""
+    """Reconstructs the exact 36-column feature schema engineered in data_ml_preprocessing.ipynb."""
     row = {**sector_meta, **current_weather}
 
     row["year"] = int(sim_date.year)
@@ -85,36 +115,42 @@ def build_model_input(
 
 
 def predict_sector_hazards(input_df: pd.DataFrame) -> dict:
-    """Uses trained sklearn Pipelines if present in models/, else calibrated baselines."""
-    precip_path = "models/precip_pipeline.joblib"
-    frost_path = "models/frost_pipeline.joblib"
-    wind_path = "models/wind_pipeline.joblib"
+    """Uses cached sklearn Pipelines + OOF-tuned thresholds if present, else calibrated baselines."""
+    models, report = _load_artifacts()
 
-    if os.path.exists(precip_path) and os.path.exists(frost_path) and os.path.exists(wind_path):
-        precip_pipe = joblib.load(precip_path)
-        frost_pipe = joblib.load(frost_path)
-        wind_pipe = joblib.load(wind_path)
+    if models is not None:
+        output = {"source": "Trained ML Pipeline (OOF-Tuned Thresholds)"}
+        for key, (target_name, _) in MODEL_PATHS.items():
+            prob = float(models[key].predict_proba(input_df)[0][1])
+            threshold = 0.5
+            model_name = "SklearnPipeline"
+            if report and target_name in report.get("same_day", {}):
+                meta = report["same_day"][target_name]
+                threshold = float(meta.get("best_threshold", 0.5))
+                model_name = str(meta.get("best_model", model_name))
 
-        p_precip = float(precip_pipe.predict_proba(input_df)[0][1])
-        p_frost = float(frost_pipe.predict_proba(input_df)[0][1])
-        p_wind = float(wind_pipe.predict_proba(input_df)[0][1])
-        source = "Trained ML Pipeline (models/*.joblib)"
-    else:
-        r = input_df.iloc[0]
-        p_precip = float(
-            np.clip((r["precip_7d_mm"] / 160.0) * 0.7 + (r["precipitation_sum"] / 70.0) * 0.3, 0.01, 0.99)
-        )
-        p_frost = (
-            0.94
-            if r["temperature_2m_min"] < 0
-            else float(np.clip((5.0 - r["temperature_2m_min"]) / 15.0, 0.02, 0.45))
-        )
-        p_wind = float(np.clip(r["wind_speed_10m_max"] / 52.0, 0.01, 0.99))
-        source = "Baseline Heuristic Engine (Awaiting ML Weights)"
+            output[key] = {
+                "alert": int(prob >= threshold),
+                "probability": round(prob, 3),
+                "threshold": round(threshold, 3),
+                "model": model_name,
+            }
+        return output
+
+    r = input_df.iloc[0]
+    p_precip = float(
+        np.clip((r["precip_7d_mm"] / 160.0) * 0.7 + (r["precipitation_sum"] / 70.0) * 0.3, 0.01, 0.99)
+    )
+    p_frost = (
+        0.94
+        if r["temperature_2m_min"] < 0
+        else float(np.clip((5.0 - r["temperature_2m_min"]) / 15.0, 0.02, 0.45))
+    )
+    p_wind = float(np.clip(r["wind_speed_10m_max"] / 52.0, 0.01, 0.99))
 
     return {
-        "source": source,
-        "heavy_precip": {"alert": int(p_precip >= 0.5), "probability": round(p_precip, 3)},
-        "subzero_frost": {"alert": int(p_frost >= 0.5), "probability": round(p_frost, 3)},
-        "high_wind": {"alert": int(p_wind >= 0.5), "probability": round(p_wind, 3)},
+        "source": "Baseline Heuristic Engine (Awaiting ML Weights)",
+        "heavy_precip": {"alert": int(p_precip >= 0.5), "probability": round(p_precip, 3), "threshold": 0.5, "model": "Heuristic"},
+        "subzero_frost": {"alert": int(p_frost >= 0.5), "probability": round(p_frost, 3), "threshold": 0.5, "model": "Heuristic"},
+        "high_wind": {"alert": int(p_wind >= 0.5), "probability": round(p_wind, 3), "threshold": 0.5, "model": "Heuristic"},
     }
