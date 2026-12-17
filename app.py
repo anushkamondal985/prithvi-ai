@@ -1,4 +1,4 @@
-import streamlit as st
+﻿import streamlit as st
 import pandas as pd
 import plotly.express as px
 from streamlit_folium import st_folium
@@ -61,7 +61,7 @@ with col_chart:
         labels={"value": "Value", "date": "Date", "variable": "Metric"},
     )
     fig.update_layout(height=450, margin=dict(l=10, r=10, t=20, b=10))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 st.divider()
 st.subheader("All Monitored Sectors Summary")
@@ -81,6 +81,6 @@ display_cols = [
 ]
 st.dataframe(
     gdf[display_cols].sort_values("total_alerts", ascending=False),
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
