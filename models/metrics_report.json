@@ -1,0 +1,239 @@
+{
+  "data_origin": "Simulated_Prototype_Schema_Match_OpenMeteo",
+  "train_rows": 3650,
+  "test_rows": 3660,
+  "feature_count": 36,
+  "xgboost_included": true,
+  "same_day": {
+    "heavy_precip_alert": {
+      "artifact": "precip_pipeline.joblib",
+      "train_positives": 14,
+      "test_positives": 16,
+      "best_model": "XGBoost",
+      "best_threshold": 0.894,
+      "candidates": [
+        {
+          "model": "LogisticRegression",
+          "threshold": 0.95,
+          "precision": 0.8421,
+          "recall": 1.0,
+          "f1": 0.9143,
+          "f1_default_05": 0.8,
+          "pr_auc": 0.9924,
+          "roc_auc": 1.0,
+          "confusion_matrix": [
+            [
+              3641,
+              3
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        },
+        {
+          "model": "RandomForest",
+          "threshold": 0.41,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "f1_default_05": 0.8148,
+          "pr_auc": 1.0,
+          "roc_auc": 1.0,
+          "confusion_matrix": [
+            [
+              3644,
+              0
+            ],
+            [
+              2,
+              14
+            ]
+          ]
+        },
+        {
+          "model": "XGBoost",
+          "threshold": 0.894,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "f1_default_05": 1.0,
+          "pr_auc": 1.0,
+          "roc_auc": 1.0,
+          "confusion_matrix": [
+            [
+              3644,
+              0
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        }
+      ]
+    },
+    "subzero_frost_alert": {
+      "artifact": "frost_pipeline.joblib",
+      "train_positives": 665,
+      "test_positives": 664,
+      "best_model": "RandomForest",
+      "best_threshold": 0.53,
+      "candidates": [
+        {
+          "model": "LogisticRegression",
+          "threshold": 0.83,
+          "precision": 0.9518,
+          "recall": 0.9804,
+          "f1": 0.9659,
+          "f1_default_05": 0.9665,
+          "pr_auc": 0.996,
+          "roc_auc": 0.9991,
+          "confusion_matrix": [
+            [
+              2963,
+              33
+            ],
+            [
+              13,
+              651
+            ]
+          ]
+        },
+        {
+          "model": "RandomForest",
+          "threshold": 0.53,
+          "precision": 0.997,
+          "recall": 0.9985,
+          "f1": 0.9977,
+          "f1_default_05": 0.9985,
+          "pr_auc": 1.0,
+          "roc_auc": 1.0,
+          "confusion_matrix": [
+            [
+              2994,
+              2
+            ],
+            [
+              1,
+              663
+            ]
+          ]
+        },
+        {
+          "model": "XGBoost",
+          "threshold": 0.85,
+          "precision": 0.994,
+          "recall": 0.991,
+          "f1": 0.9925,
+          "f1_default_05": 0.9917,
+          "pr_auc": 0.9999,
+          "roc_auc": 1.0,
+          "confusion_matrix": [
+            [
+              2992,
+              4
+            ],
+            [
+              6,
+              658
+            ]
+          ]
+        }
+      ]
+    },
+    "high_wind_alert": {
+      "artifact": "wind_pipeline.joblib",
+      "train_positives": 5,
+      "test_positives": 9,
+      "best_model": "RandomForest",
+      "best_threshold": 0.09,
+      "candidates": [
+        {
+          "model": "LogisticRegression",
+          "threshold": 0.935,
+          "precision": 0.8571,
+          "recall": 0.6667,
+          "f1": 0.75,
+          "f1_default_05": 0.6364,
+          "pr_auc": 0.7814,
+          "roc_auc": 0.9976,
+          "confusion_matrix": [
+            [
+              3650,
+              1
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        {
+          "model": "RandomForest",
+          "threshold": 0.09,
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "f1_default_05": 0.0,
+          "pr_auc": 0.9073,
+          "roc_auc": 0.9998,
+          "confusion_matrix": [
+            [
+              3650,
+              1
+            ],
+            [
+              0,
+              9
+            ]
+          ]
+        },
+        {
+          "model": "XGBoost",
+          "threshold": 0.533,
+          "precision": 0.5556,
+          "recall": 0.5556,
+          "f1": 0.5556,
+          "f1_default_05": 0.5556,
+          "pr_auc": 0.5822,
+          "roc_auc": 0.9988,
+          "confusion_matrix": [
+            [
+              3647,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "next_day_audit": {
+    "heavy_precip_alert": {
+      "model": "RandomForest",
+      "train_positives": 14,
+      "test_positives": 16,
+      "pr_auc": 0.054,
+      "roc_auc": 0.8945
+    },
+    "subzero_frost_alert": {
+      "model": "RandomForest",
+      "train_positives": 664,
+      "test_positives": 661,
+      "pr_auc": 0.9341,
+      "roc_auc": 0.9831
+    },
+    "high_wind_alert": {
+      "model": "RandomForest",
+      "train_positives": 5,
+      "test_positives": 9,
+      "pr_auc": 0.0164,
+      "roc_auc": 0.7346
+    }
+  }
+}
