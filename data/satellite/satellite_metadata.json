@@ -1,0 +1,122 @@
+[
+  {
+    "sector_id": "AR_01",
+    "sector_name": "Tawang_Sector",
+    "state": "Arunachal Pradesh",
+    "border_zone": "LAC_Eastern",
+    "latitude": 27.586,
+    "longitude": 91.859,
+    "scene_id": "S2B_MSIL2A_20241216T043109_R133_T46RCR_20241216T062606",
+    "acquisition_date": "2024-12-16",
+    "cloud_cover_pct": 0.0,
+    "image_file": "data/satellite/AR_01_Tawang_Sector.png"
+  },
+  {
+    "sector_id": "GJ_01",
+    "sector_name": "Kutch_Rann",
+    "state": "Gujarat",
+    "border_zone": "IB_Rann",
+    "latitude": 23.733,
+    "longitude": 69.859,
+    "scene_id": "S2B_MSIL2A_20241001T054639_R048_T42QWM_20241001T080731",
+    "acquisition_date": "2024-10-01",
+    "cloud_cover_pct": 1.14,
+    "image_file": "data/satellite/GJ_01_Kutch_Rann.png"
+  },
+  {
+    "sector_id": "JMU_01",
+    "sector_name": "Kupwara_LoC",
+    "state": "Jammu & Kashmir",
+    "border_zone": "LoC_North",
+    "latitude": 34.526,
+    "longitude": 74.254,
+    "scene_id": "S2B_MSIL2A_20241001T054639_R048_T43SDU_20241001T080731",
+    "acquisition_date": "2024-10-01",
+    "cloud_cover_pct": 0.02,
+    "image_file": "data/satellite/JMU_01_Kupwara_LoC.png"
+  },
+  {
+    "sector_id": "JMU_02",
+    "sector_name": "Poonch_LoC",
+    "state": "Jammu & Kashmir",
+    "border_zone": "LoC_PirPanjal",
+    "latitude": 33.77,
+    "longitude": 74.092,
+    "scene_id": "S2A_MSIL2A_20241026T054931_R048_T43SDT_20241026T085949",
+    "acquisition_date": "2024-10-26",
+    "cloud_cover_pct": 0.0,
+    "image_file": "data/satellite/JMU_02_Poonch_LoC.png"
+  },
+  {
+    "sector_id": "LDK_01",
+    "sector_name": "Leh_Galwan_Sector",
+    "state": "Ladakh",
+    "border_zone": "LAC_Western",
+    "latitude": 34.152,
+    "longitude": 77.577,
+    "scene_id": "S2A_MSIL2A_20241020T052841_R105_T43SGT_20241020T095259",
+    "acquisition_date": "2024-10-20",
+    "cloud_cover_pct": 0.0,
+    "image_file": "data/satellite/LDK_01_Leh_Galwan_Sector.png"
+  },
+  {
+    "sector_id": "PB_01",
+    "sector_name": "Amritsar_Attari",
+    "state": "Punjab",
+    "border_zone": "IB_West",
+    "latitude": 31.604,
+    "longitude": 74.574,
+    "scene_id": "S2A_MSIL2A_20241013T053801_R005_T43RDQ_20241013T100347",
+    "acquisition_date": "2024-10-13",
+    "cloud_cover_pct": 0.0,
+    "image_file": "data/satellite/PB_01_Amritsar_Attari.png"
+  },
+  {
+    "sector_id": "RJ_01",
+    "sector_name": "Jaisalmer_Tanot",
+    "state": "Rajasthan",
+    "border_zone": "IB_Thar",
+    "latitude": 27.798,
+    "longitude": 70.351,
+    "scene_id": "S2B_MSIL2A_20240924T055629_R091_T42RXR_20240924T082120",
+    "acquisition_date": "2024-09-24",
+    "cloud_cover_pct": 0.0,
+    "image_file": "data/satellite/RJ_01_Jaisalmer_Tanot.png"
+  },
+  {
+    "sector_id": "SK_01",
+    "sector_name": "NathuLa_EastSikkim",
+    "state": "Sikkim",
+    "border_zone": "LAC_Sikkim",
+    "latitude": 27.386,
+    "longitude": 88.83,
+    "scene_id": "S2B_MSIL2A_20241129T044049_R033_T45RXL_20241129T065400",
+    "acquisition_date": "2024-11-29",
+    "cloud_cover_pct": 0.02,
+    "image_file": "data/satellite/SK_01_NathuLa_EastSikkim.png"
+  },
+  {
+    "sector_id": "UK_01",
+    "sector_name": "Pithoragarh_Lipulekh",
+    "state": "Uttarakhand",
+    "border_zone": "LAC_Central",
+    "latitude": 30.183,
+    "longitude": 80.215,
+    "scene_id": "S2A_MSIL2A_20241116T052111_R062_T44RMU_20241116T081555",
+    "acquisition_date": "2024-11-16",
+    "cloud_cover_pct": 0.0,
+    "image_file": "data/satellite/UK_01_Pithoragarh_Lipulekh.png"
+  },
+  {
+    "sector_id": "WB_01",
+    "sector_name": "Petrapole_Sundarbans",
+    "state": "West Bengal",
+    "border_zone": "IB_East",
+    "latitude": 23.035,
+    "longitude": 88.881,
+    "scene_id": "S2A_MSIL2A_20241214T044211_R033_T45QXF_20241214T080149",
+    "acquisition_date": "2024-12-14",
+    "cloud_cover_pct": 0.0,
+    "image_file": "data/satellite/WB_01_Petrapole_Sundarbans.png"
+  }
+]
