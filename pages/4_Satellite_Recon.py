@@ -40,20 +40,11 @@ def _resolve_image_path(rec: dict, meta_dir: Path) -> Path | None:
 
 
 def _render_image(path: Path, caption: str) -> None:
-    try:
-        st.image(str(path), caption=caption, width="stretch")
-    except TypeError:
-        try:
-            st.image(str(path), caption=caption, use_container_width=True)
-        except TypeError:
-            st.image(str(path), caption=caption)
+    st.image(str(path), caption=caption, width="stretch")
 
 
 def _render_chart(fig: go.Figure) -> None:
-    try:
-        st.plotly_chart(fig, width="stretch")
-    except TypeError:
-        st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 st.title("Sentinel-2 Satellite Reconnaissance & Land-Cover Intel")
