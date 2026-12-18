@@ -1,0 +1,372 @@
+[
+  {
+    "sector_id": "AR_01",
+    "sector_name": "Tawang_Sector",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 224,
+    "patch_px": 32,
+    "dominant_class": "SeaLake",
+    "mean_top_confidence": 0.5149,
+    "land_cover_composition": [
+      {
+        "class": "SeaLake",
+        "patches": 157,
+        "share_pct": 70.1
+      },
+      {
+        "class": "AnnualCrop",
+        "patches": 58,
+        "share_pct": 25.9
+      },
+      {
+        "class": "HerbaceousVegetation",
+        "patches": 8,
+        "share_pct": 3.6
+      },
+      {
+        "class": "Industrial",
+        "patches": 1,
+        "share_pct": 0.4
+      }
+    ]
+  },
+  {
+    "sector_id": "GJ_01",
+    "sector_name": "Kutch_Rann",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 224,
+    "patch_px": 32,
+    "dominant_class": "AnnualCrop",
+    "mean_top_confidence": 0.4819,
+    "land_cover_composition": [
+      {
+        "class": "AnnualCrop",
+        "patches": 105,
+        "share_pct": 46.9
+      },
+      {
+        "class": "PermanentCrop",
+        "patches": 98,
+        "share_pct": 43.8
+      },
+      {
+        "class": "HerbaceousVegetation",
+        "patches": 21,
+        "share_pct": 9.4
+      }
+    ]
+  },
+  {
+    "sector_id": "JMU_01",
+    "sector_name": "Kupwara_LoC",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 208,
+    "patch_px": 32,
+    "dominant_class": "SeaLake",
+    "mean_top_confidence": 0.4162,
+    "land_cover_composition": [
+      {
+        "class": "SeaLake",
+        "patches": 108,
+        "share_pct": 51.9
+      },
+      {
+        "class": "HerbaceousVegetation",
+        "patches": 75,
+        "share_pct": 36.1
+      },
+      {
+        "class": "PermanentCrop",
+        "patches": 18,
+        "share_pct": 8.7
+      },
+      {
+        "class": "Industrial",
+        "patches": 3,
+        "share_pct": 1.4
+      },
+      {
+        "class": "AnnualCrop",
+        "patches": 2,
+        "share_pct": 1.0
+      },
+      {
+        "class": "Residential",
+        "patches": 1,
+        "share_pct": 0.5
+      },
+      {
+        "class": "Highway",
+        "patches": 1,
+        "share_pct": 0.5
+      }
+    ]
+  },
+  {
+    "sector_id": "JMU_02",
+    "sector_name": "Poonch_LoC",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 208,
+    "patch_px": 32,
+    "dominant_class": "HerbaceousVegetation",
+    "mean_top_confidence": 0.4552,
+    "land_cover_composition": [
+      {
+        "class": "HerbaceousVegetation",
+        "patches": 134,
+        "share_pct": 64.4
+      },
+      {
+        "class": "SeaLake",
+        "patches": 39,
+        "share_pct": 18.8
+      },
+      {
+        "class": "PermanentCrop",
+        "patches": 21,
+        "share_pct": 10.1
+      },
+      {
+        "class": "AnnualCrop",
+        "patches": 12,
+        "share_pct": 5.8
+      },
+      {
+        "class": "Highway",
+        "patches": 1,
+        "share_pct": 0.5
+      },
+      {
+        "class": "Residential",
+        "patches": 1,
+        "share_pct": 0.5
+      }
+    ]
+  },
+  {
+    "sector_id": "LDK_01",
+    "sector_name": "Leh_Galwan_Sector",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 208,
+    "patch_px": 32,
+    "dominant_class": "AnnualCrop",
+    "mean_top_confidence": 0.3868,
+    "land_cover_composition": [
+      {
+        "class": "AnnualCrop",
+        "patches": 90,
+        "share_pct": 43.3
+      },
+      {
+        "class": "PermanentCrop",
+        "patches": 78,
+        "share_pct": 37.5
+      },
+      {
+        "class": "HerbaceousVegetation",
+        "patches": 22,
+        "share_pct": 10.6
+      },
+      {
+        "class": "Industrial",
+        "patches": 10,
+        "share_pct": 4.8
+      },
+      {
+        "class": "Highway",
+        "patches": 5,
+        "share_pct": 2.4
+      },
+      {
+        "class": "SeaLake",
+        "patches": 2,
+        "share_pct": 1.0
+      },
+      {
+        "class": "Residential",
+        "patches": 1,
+        "share_pct": 0.5
+      }
+    ]
+  },
+  {
+    "sector_id": "PB_01",
+    "sector_name": "Amritsar_Attari",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 240,
+    "patch_px": 32,
+    "dominant_class": "AnnualCrop",
+    "mean_top_confidence": 0.6658,
+    "land_cover_composition": [
+      {
+        "class": "AnnualCrop",
+        "patches": 200,
+        "share_pct": 83.3
+      },
+      {
+        "class": "SeaLake",
+        "patches": 18,
+        "share_pct": 7.5
+      },
+      {
+        "class": "PermanentCrop",
+        "patches": 13,
+        "share_pct": 5.4
+      },
+      {
+        "class": "HerbaceousVegetation",
+        "patches": 5,
+        "share_pct": 2.1
+      },
+      {
+        "class": "Industrial",
+        "patches": 4,
+        "share_pct": 1.7
+      }
+    ]
+  },
+  {
+    "sector_id": "RJ_01",
+    "sector_name": "Jaisalmer_Tanot",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 224,
+    "patch_px": 32,
+    "dominant_class": "AnnualCrop",
+    "mean_top_confidence": 0.9886,
+    "land_cover_composition": [
+      {
+        "class": "AnnualCrop",
+        "patches": 223,
+        "share_pct": 99.6
+      },
+      {
+        "class": "Highway",
+        "patches": 1,
+        "share_pct": 0.4
+      }
+    ]
+  },
+  {
+    "sector_id": "SK_01",
+    "sector_name": "NathuLa_EastSikkim",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 224,
+    "patch_px": 32,
+    "dominant_class": "SeaLake",
+    "mean_top_confidence": 0.416,
+    "land_cover_composition": [
+      {
+        "class": "SeaLake",
+        "patches": 115,
+        "share_pct": 51.3
+      },
+      {
+        "class": "HerbaceousVegetation",
+        "patches": 66,
+        "share_pct": 29.5
+      },
+      {
+        "class": "AnnualCrop",
+        "patches": 23,
+        "share_pct": 10.3
+      },
+      {
+        "class": "Industrial",
+        "patches": 18,
+        "share_pct": 8.0
+      },
+      {
+        "class": "Highway",
+        "patches": 2,
+        "share_pct": 0.9
+      }
+    ]
+  },
+  {
+    "sector_id": "UK_01",
+    "sector_name": "Pithoragarh_Lipulekh",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 208,
+    "patch_px": 32,
+    "dominant_class": "SeaLake",
+    "mean_top_confidence": 0.4751,
+    "land_cover_composition": [
+      {
+        "class": "SeaLake",
+        "patches": 126,
+        "share_pct": 60.6
+      },
+      {
+        "class": "HerbaceousVegetation",
+        "patches": 60,
+        "share_pct": 28.8
+      },
+      {
+        "class": "AnnualCrop",
+        "patches": 9,
+        "share_pct": 4.3
+      },
+      {
+        "class": "Industrial",
+        "patches": 6,
+        "share_pct": 2.9
+      },
+      {
+        "class": "Highway",
+        "patches": 5,
+        "share_pct": 2.4
+      },
+      {
+        "class": "PermanentCrop",
+        "patches": 2,
+        "share_pct": 1.0
+      }
+    ]
+  },
+  {
+    "sector_id": "WB_01",
+    "sector_name": "Petrapole_Sundarbans",
+    "model": "ResNet-18 (EuroSAT RGB)",
+    "eurosat_val_accuracy": 0.9743,
+    "patch_count": 224,
+    "patch_px": 32,
+    "dominant_class": "HerbaceousVegetation",
+    "mean_top_confidence": 0.3667,
+    "land_cover_composition": [
+      {
+        "class": "HerbaceousVegetation",
+        "patches": 104,
+        "share_pct": 46.4
+      },
+      {
+        "class": "SeaLake",
+        "patches": 79,
+        "share_pct": 35.3
+      },
+      {
+        "class": "AnnualCrop",
+        "patches": 36,
+        "share_pct": 16.1
+      },
+      {
+        "class": "PermanentCrop",
+        "patches": 3,
+        "share_pct": 1.3
+      },
+      {
+        "class": "Industrial",
+        "patches": 2,
+        "share_pct": 0.9
+      }
+    ]
+  }
+]

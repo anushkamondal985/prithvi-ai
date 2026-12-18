@@ -261,7 +261,16 @@ def build_model_input(
 
     return pd.DataFrame([row])[EXPECTED_36_COLS]
 
-
+def _threshold_for_model(report: dict | None, target_name: str, model_name: str) -> float:
+    if not report or target_name not in report.get("same_day", {}):
+        return 0.5
+    meta = report["same_day"][target_name]
+    for cand in meta.get("candidates", []):
+        if cand.get("model") == model_name:
+            return float(cand.get("threshold", 0.5))
+    if meta.get("best_model") == model_name:
+        return float(meta.get("best_threshold", 0.5))
+    return 0.5
 def predict_sector_hazards(input_df: pd.DataFrame) -> dict:
     """Uses cached sklearn Pipelines + OOF-tuned thresholds, rebuilding in memory on pickle mismatch."""
     models, report, source, used_names = _load_artifacts()
@@ -272,7 +281,14 @@ def predict_sector_hazards(input_df: pd.DataFrame) -> dict:
             prob = float(models[key].predict_proba(input_df)[0][1])
             threshold = 0.5
             if report and target_name in report.get("same_day", {}):
-                threshold = float(report["same_day"][target_name].get("best_threshold", 0.5))
+                actual_model = used_names.get(key, "SklearnPipeline")
+                threshold = _threshold_for_model(report, target_name, actual_model)
+                output[key] = {
+    "alert": int(prob >= threshold),
+    "probability": round(prob, 3),
+    "threshold": round(threshold, 3),
+    "model": actual_model,
+}
 
             output[key] = {
                 "alert": int(prob >= threshold),
