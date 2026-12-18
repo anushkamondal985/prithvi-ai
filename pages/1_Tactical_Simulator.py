@@ -1,4 +1,4 @@
-import streamlit as st
+﻿import streamlit as st
 import pandas as pd
 from src.ml.predict import build_model_input, predict_sector_hazards
 
@@ -134,4 +134,4 @@ for col, key, label in [
     )
 
 with st.expander("Inspect Assembled 36-Feature Vector Sent to Model"):
-    st.dataframe(input_df, use_container_width=True, hide_index=True)
+    st.dataframe(input_df, width="stretch", hide_index=True)
