@@ -55,7 +55,19 @@ def build_sector_geodf(df: pd.DataFrame) -> gpd.GeoDataFrame:
 
 
 def create_border_map(gdf: gpd.GeoDataFrame, selected_sector: str = None) -> folium.Map:
-    m = folium.Map(location=[28.8, 80.5], zoom_start=4.5, tiles="CartoDB dark_matter")
+    m = folium.Map(location=[28.8, 80.5], zoom_start=4.5, tiles="OpenStreetMap")
+
+
+    dark_css = """
+<style>
+.leaflet-tile-pane {
+    filter: brightness(0.6) invert(1) contrast(2.5) hue-rotate(200deg) saturate(0.3) brightness(0.7);
+}
+</style>
+"""
+    m.get_root().header.add_child(folium.Element(dark_css))
+    
+    
 
     for _, row in gdf.iterrows():
         is_selected = row["sector_name"] == selected_sector
